@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Produtos - Gestão de Estoque{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary m-0">Gestão de Produtos</h2>
+</div>
+<!-- Card do Formulário -->
+<div card shadow-sm border-0 mb-4>
+    <div class="card-body">
+        <form action="{{ url_for('produtos.criar') }}" method="POST" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label>Nome do Produto:</label>
+                <input type="text" name="nome" placeholder="Ex: smartphone" required>
+            </div>
+            <div class="col-md-2">
+                <label>Preço:</label>
+                <input type="number" name="preco" placeholder="1.500,00" required>
+            </div>
+            <div class="col-md-2">
+                <label>Estoque Inicial:</label>
+                <input type="number" name="quantidade_estoque" placeholder="10" required>
+            </div>
+            <div class="col-md-3">
+                <label>Categoria:</label>
+                <select name="categoria_id" class="form-select" required>
+                    <option>-- Selecione uma Categoria --</option>
+                    {% for c in categorias %}
+                        <option value="{{ c.id }}">{{ c.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Salvar Produto</button>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover table-striped align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col" class="ps-3">ID</th>
+                    <th scope="col">Produto</th>
+                    <th scope="col">Preço</th>
+                    <th scope="col">Estoque</th>
+                    <th scope="col">Categoria</th>
+                    <th scope="col" class="text-center">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in produtos %}
+                <tr>
+                    <td class="ps-3 fw-bold text-muted">{{ p.id }}</td>
+                    <td class="fw-medium">{{ p.nome }}</td>
+                    <td>R$ {{ "%.2f"|format(p.preco) }}</td>
+                    <td>
+                        <span class="badge bg-secondary rounded-pill px-3">{{ p.quantidade_estoque }}</span>
+                    </td>
+                    <td>
+                        <span class="badge bg-info text-dark rounded-pill px-3">{{ p.categoria_nome }}</span>
+                    </td>
+                    <td class="text-center">
+                        <a href="{{ url_for('produtos.editar', id_produto=p.id) }}" class="btn btn-sm btn-outline-warning me-1">Editar</a> |
+                        <a href="{{ url_for('produtos.deletar', id_produto=p.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Excluir produto?')">Excluir</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">Nenhum produto cadastrado.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}>
